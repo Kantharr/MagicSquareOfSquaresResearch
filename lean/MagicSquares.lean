@@ -11,3 +11,4 @@ import MagicSquares.ThreePair
 import MagicSquares.Toprow
 import MagicSquares.Valuation
 import MagicSquares.DropRS
+import MagicSquares.FourSquares
