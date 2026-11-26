@@ -8,3 +8,4 @@ import MagicSquares.CountRoots
 import MagicSquares.CountPrim
 import MagicSquares.Count
 import MagicSquares.ThreePair
+import MagicSquares.Toprow
