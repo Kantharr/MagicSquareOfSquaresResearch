@@ -170,6 +170,7 @@ the open problem as stated in google-deepmind/formal-conjectures
 | `CountRoots.lean` | (for `lem:count`) square roots of -1 mod n | `numRoots_mul` (CRT), `exists_sqrt_neg_one_prime_pow` (Hensel), `numRoots_prime_pow`, `numRoots_eq` (= 2^omega) |
 | `CountPrim.lean` | (for `lem:count`) primitive representations | `thue`, `numRoots_eq_two_mul` (roots are 2-to-1 with primitive reps, odd n > 2) |
 | `Count.lean` | `lem:count`, `prop:local` (2) | `tSet`, `tau1`, `card_pairsT`, `lem_count` (2 abs(T(E)) + 1 = tau(E)), `tau1_ge_nine` |
+| `ThreePair.lean` | `ex:near`, three-pair clause of `thm:primepower` | `IsThreePairShape`, `G_isThreePairShape`, `no_threePairShape_of`, `no_threePairShape_prime_power` |
 
 Setup (elan from https://github.com/leanprover/elan) and build, from `lean/`:
 
