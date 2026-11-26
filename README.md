@@ -177,6 +177,7 @@ the open problem as stated in google-deepmind/formal-conjectures
 | `ThreePair.lean` | `ex:near`, three-pair clause of `thm:primepower` | `IsThreePairShape`, `G_isThreePairShape`, `no_threePairShape_of`, `no_threePairShape_prime_power` |
 | `Bremner.lean` | check of Bremner's square in `ex:near` | `bremner_isMagic` (sum 541875 = 3 * 425^2), `bremner_injective`, `bremner_pos`, `bremner_isSquare_iff`, `bremner_card_squares` (exactly seven squares), `bremner_sqPair`, `bremner_not_threePairShape` |
 | `TPrimePow.lean` | remark after `thm:primepower` (exact size of T(l^k)) | `tau1_prime_pow`, `card_tSet_prime_pow` (k if l = 1 mod 4, else 0), `not_InT_prime_pow`, `injOn_factorization_tSet_prime_pow`, `valuations_tSet_prime_pow` (valuations 0, 2, ..., 2k-2), `exists_InT_factorization` |
+| `Residues.lean` | remark after `prop:local` (moduli 7 and 11) | `IsMagic.lucas_zmod` (entries mod p are the Lucas array), `mod7_check`, `mod11_check` (kernel `decide`), `not_seven_dvd_centre`, `not_eleven_dvd` (and `IsMagicSquareOfSquares.` versions) |
 
 Setup (elan from https://github.com/leanprover/elan) and build, from `lean/`:
 

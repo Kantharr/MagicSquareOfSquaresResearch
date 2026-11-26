@@ -14,3 +14,4 @@ import MagicSquares.DropRS
 import MagicSquares.FourSquares
 import MagicSquares.Bremner
 import MagicSquares.TPrimePow
+import MagicSquares.Residues
