@@ -7,6 +7,8 @@ import MagicSquares.Triangles
   `topGrid a b c`, the array of `prop:toprow` built from its top row `a, b, c`.
 * `finrank_magicSubmodule`: over `ℚ` the `3 × 3` magic squares form a vector space of
   dimension `3` ("the `3 × 3` magic squares form a `3`-dimensional space").
+* `lucas_iff`, `lucasGrid_injective`, `lucasGrid_pairs`: `rem:lucas`, the Lucas form
+  `z + x, z + y, ... ` of every integer magic square, with unique parameters.
 * `exists_iff_toprow`: a magic square of squares is the same as a triple `A², B², C²`
   with `3 ∣ A² + B² + C²` for which the nine entries of `topGrid A² B² C²` are distinct
   positive squares.
@@ -44,6 +46,54 @@ theorem toprow_iff (m : Fin 3 → Fin 3 → ℤ) :
     have h := topGrid_isMagic h3
     rw [← hm] at h
     exact ⟨_, h⟩
+
+/-! ## `rem:lucas`: the Lucas form -/
+
+/-- The array of `rem:lucas`: centre `z`, and `a = z + x`, `b = z + y`. -/
+def lucasGrid (x y z : ℤ) : Fin 3 → Fin 3 → ℤ :=
+  grid (z + x) (z + y) (z - x - y) (z - 2 * x - y) z (z + 2 * x + y) (z + x + y) (z - y) (z - x)
+
+theorem lucasGrid_isMagic (x y z : ℤ) : IsMagic (lucasGrid x y z) (3 * z) where
+  row i := by fin_cases i <;> simp [lucasGrid, grid, Fin.sum_univ_three] <;> ring
+  col j := by fin_cases j <;> simp [lucasGrid, grid, Fin.sum_univ_three] <;> ring
+  diag := by simp [lucasGrid, grid]; ring
+  antidiag := by simp [lucasGrid, grid]; ring
+
+/-- `rem:lucas`: every integer magic square has the Lucas form, with `z = e`, `x = a - e`,
+`y = b - e`; conversely every Lucas array is magic. -/
+theorem lucas_iff (m : Fin 3 → Fin 3 → ℤ) :
+    (∃ t, IsMagic m t) ↔ m = lucasGrid (m 0 0 - m 1 1) (m 0 1 - m 1 1) (m 1 1) := by
+  constructor
+  · rintro ⟨t, ht⟩
+    obtain ⟨r0, r1, r2, c0, c1, c2, d, a⟩ := ht.lines
+    have h3 := ht.sum_eq_three_mul_centre_int
+    funext i j
+    fin_cases i <;> fin_cases j <;> simp [lucasGrid, grid] <;> omega
+  · intro hm
+    have h := lucasGrid_isMagic (m 0 0 - m 1 1) (m 0 1 - m 1 1) (m 1 1)
+    rw [← hm] at h
+    exact ⟨_, h⟩
+
+/-- The Lucas parameters are unique. -/
+theorem lucasGrid_injective {x y z x' y' z' : ℤ}
+    (h : lucasGrid x y z = lucasGrid x' y' z') : x = x' ∧ y = y' ∧ z = z' := by
+  have h00 := congrFun (congrFun h 0) 0
+  have h01 := congrFun (congrFun h 0) 1
+  have h11 := congrFun (congrFun h 1) 1
+  simp only [lucasGrid, grid] at h00 h01 h11
+  simp at h00 h01 h11
+  omega
+
+/-- The four pairs through the centre of a Lucas array are `z ± x`, `z ± y`, `z ∓ (x + y)`
+and `z ∓ (2x + y)`: they lie at distances `|x|`, `|y|`, `|x + y|`, `|2x + y|` (the steps)
+from the centre. -/
+theorem lucasGrid_pairs (x y z : ℤ) :
+    lucasGrid x y z 0 0 - z = x ∧ lucasGrid x y z 2 2 - z = -x ∧
+    lucasGrid x y z 0 1 - z = y ∧ lucasGrid x y z 2 1 - z = -y ∧
+    lucasGrid x y z 0 2 - z = -(x + y) ∧ lucasGrid x y z 2 0 - z = x + y ∧
+    lucasGrid x y z 1 0 - z = -(2 * x + y) ∧ lucasGrid x y z 1 2 - z = 2 * x + y := by
+  simp [lucasGrid, grid]
+  omega
 
 /-! ## Over `ℚ`: a `3`-dimensional space -/
 
