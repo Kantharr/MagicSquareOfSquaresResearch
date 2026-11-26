@@ -7,8 +7,10 @@ import MagicSquares.Triangles
   The paper argues from the parametrization of Pythagorean triples; here we use
   the equivalent residue check `p² + q² = E²` modulo `8` and modulo `3`, decided
   over `ZMod 8` and `ZMod 3`.
-* `IsPrimitive`: no prime divides all nine entries. Since a prime divides `A²`
-  iff it divides `A`, this is the paper's `gcd(A, …, I) = 1`.
+* `IsPrimitive`: no prime divides all nine entries. `isPrimitive_iff_gcd` shows this is
+  `gcd` of the entries `= 1`; since a prime divides `A²` iff it divides `A`
+  (`isPrimitive_iff_roots`), it is the paper's `gcd(A, …, I) = 1` on the roots
+  (`IsMagicSquareOfSquares.isPrimitive_iff_gcd_roots`).
 * `prime_factor_mod_four`: `prop:local` (1).
 * `entries_mod_24`, `roots_coprime_six`, `magicSum_mod_72`: `prop:local` (3).
 
@@ -50,6 +52,32 @@ theorem InT.twelve_dvd {E n : ℕ} (h : InT E n) : 12 ∣ n := by
 equivalently all nine roots. -/
 def IsPrimitive (m : Fin 3 → Fin 3 → ℕ) : Prop :=
   ∀ ℓ : ℕ, ℓ.Prime → ¬ ∀ i j, ℓ ∣ m i j
+
+/-- `IsPrimitive` is the paper's condition: the nine entries have greatest common
+divisor `1`. -/
+theorem isPrimitive_iff_gcd (m : Fin 3 → Fin 3 → ℕ) :
+    IsPrimitive m ↔ (Finset.univ : Finset (Fin 3 × Fin 3)).gcd (fun p => m p.1 p.2) = 1 := by
+  rw [Nat.eq_one_iff_not_exists_prime_dvd]
+  simp only [IsPrimitive, Finset.dvd_gcd_iff, Finset.mem_univ, true_implies, Prod.forall]
+
+/-- A prime divides all nine squares iff it divides all nine roots, so primitivity can
+be read off the roots. -/
+theorem isPrimitive_iff_roots {m r : Fin 3 → Fin 3 → ℕ} (hr : ∀ i j, m i j = r i j ^ 2) :
+    IsPrimitive m ↔ IsPrimitive r := by
+  refine forall_congr' fun ℓ => imp_congr_right fun hℓ => not_congr <|
+    forall₂_congr fun i j => ?_
+  rw [hr]
+  exact ⟨hℓ.dvd_of_dvd_pow, fun h => dvd_pow h two_ne_zero⟩
+
+/-- For a magic square of squares, primitivity is the paper's `gcd(A, …, I) = 1` on the
+roots `A, …, I`. -/
+theorem IsMagicSquareOfSquares.isPrimitive_iff_gcd_roots {m : Fin 3 → Fin 3 → ℕ}
+    (hm : IsMagicSquareOfSquares m) :
+    ∃ r : Fin 3 → Fin 3 → ℕ, (∀ i j, m i j = r i j ^ 2) ∧
+      (IsPrimitive m ↔ (Finset.univ : Finset (Fin 3 × Fin 3)).gcd (fun p => r p.1 p.2) = 1) := by
+  choose r hr using fun i j => (hm.2.1 i j).2
+  have hr' : ∀ i j, m i j = r i j ^ 2 := fun i j => by rw [sq]; exact hr i j
+  exact ⟨r, hr', (isPrimitive_iff_roots hr').trans (isPrimitive_iff_gcd r)⟩
 
 /-- If `A² + I² = 2E²` and `ℓ ∣ E` with `ℓ = 2` or `ℓ ≡ 3 (mod 4)` prime, then
 `ℓ ∣ A` and `ℓ ∣ I`. -/

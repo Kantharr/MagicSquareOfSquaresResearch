@@ -166,7 +166,7 @@ the open problem as stated in google-deepmind/formal-conjectures
 | `MagicSum.lean` | `prop:sum` | `three_mul_sq_ne_sq`, `magicSum_not_square` |
 | `Toprow.lean` | `prop:toprow`, `rem:lucas` | `topGrid`, `toprow_iff`, `magicSubmodule`, `finrank_magicSubmodule` (dimension 3 over Q), `exists_iff_toprow`, `lucasGrid`, `lucas_iff`, `lucasGrid_injective`, `lucasGrid_pairs` |
 | `Triangles.lean` | `lem:ap`, `thm:main` | `InT` (membership in T(E)), `InT.squares`, `inT_of_squares`, `G`, `main`, `formalConjectures_iff_triangles` |
-| `Local.lean` | `lem:twelve`, `prop:local` (1), (3) | `InT.twelve_dvd`, `IsPrimitive`, `prime_factor_mod_four`, `entries_mod_24`, `roots_coprime_six`, `magicSum_mod_72` |
+| `Local.lean` | `lem:twelve`, `prop:local` (1), (3) | `InT.twelve_dvd`, `IsPrimitive`, `isPrimitive_iff_gcd`, `IsMagicSquareOfSquares.isPrimitive_iff_gcd_roots` (= gcd of the roots is 1), `prime_factor_mod_four`, `entries_mod_24`, `roots_coprime_six`, `magicSum_mod_72` |
 | `Valuation.lean` | `lem:val` (Gaussian integers) | `gaussian_prime`, `not_dvd_star`, `exists_mul_star_eq`, `lem_val` |
 | `PrimePower.lean` | `lem:val` (elementary form), `thm:primepower`, `cor:twoprimes` | `primitive_rep_unique`, `InT.decomp`, `InT.eq_of_exactPow`, `no_three`, `not_InT_two_pow`, `no_magic_square_prime_power`, `primepower_no_three_sets`, `centre_two_primes`, `centre_ge_65` |
 | `DropRS.lean` | remark after `thm:main` (`rem:rs`), conditional | `FermatFourSquaresAP` (hypothesis), `fourSquaresAP_of_InT`, `main_without_ne` |
@@ -175,6 +175,7 @@ the open problem as stated in google-deepmind/formal-conjectures
 | `CountPrim.lean` | (for `lem:count`) primitive representations | `thue`, `numRoots_eq_two_mul` (roots are 2-to-1 with primitive reps, odd n > 2) |
 | `Count.lean` | `lem:count`, `prop:local` (2) | `tSet`, `tau1`, `card_pairsT`, `lem_count` (2 abs(T(E)) + 1 = tau(E)), `tau1_ge_nine` |
 | `ThreePair.lean` | `ex:near`, three-pair clause of `thm:primepower` | `IsThreePairShape`, `G_isThreePairShape`, `no_threePairShape_of`, `no_threePairShape_prime_power` |
+| `Bremner.lean` | check of Bremner's square in `ex:near` | `bremner_isMagic` (sum 541875 = 3 * 425^2), `bremner_injective`, `bremner_pos`, `bremner_isSquare_iff`, `bremner_card_squares` (exactly seven squares), `bremner_sqPair`, `bremner_not_threePairShape` |
 
 Setup (elan from https://github.com/leanprover/elan) and build, from `lean/`:
 

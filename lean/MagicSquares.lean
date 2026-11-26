@@ -12,3 +12,4 @@ import MagicSquares.Toprow
 import MagicSquares.Valuation
 import MagicSquares.DropRS
 import MagicSquares.FourSquares
+import MagicSquares.Bremner
