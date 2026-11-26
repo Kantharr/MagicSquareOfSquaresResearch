@@ -164,6 +164,7 @@ the open problem as stated in google-deepmind/formal-conjectures
 | `Statement.lean` | problem statement | `FormalConjecturesStatement`, `IsMagic`, `IsMagicSquareOfSquares`, `formalConjectures_iff` |
 | `Centre.lean` | `lem:centre` | `IsMagic.sum_eq_three_mul_centre`, `IsMagic.pairs` (and `_int` versions) |
 | `MagicSum.lean` | `prop:sum` | `three_mul_sq_ne_sq`, `magicSum_not_square` |
+| `Triangles.lean` | `lem:ap`, `thm:main` | `InT` (membership in T(E)), `InT.squares`, `inT_of_squares`, `G`, `main`, `formalConjectures_iff_triangles` |
 
 Setup (elan from https://github.com/leanprover/elan) and build, from `lean/`:
 
