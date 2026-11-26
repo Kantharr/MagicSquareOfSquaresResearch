@@ -4,3 +4,6 @@ import MagicSquares.MagicSum
 import MagicSquares.Triangles
 import MagicSquares.Local
 import MagicSquares.PrimePower
+import MagicSquares.CountRoots
+import MagicSquares.CountPrim
+import MagicSquares.Count
