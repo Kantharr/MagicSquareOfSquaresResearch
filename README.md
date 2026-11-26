@@ -23,7 +23,8 @@ folder `C:\Users\Owner\source\repos\MagicSquareOfSquaresResearch`.
 ├── route_c_analyze.py -- Route C: summary and verified, deduplicated hits of a run
 ├── rootno.py         -- Route 2: symbolic model, invariants and Q(sqrt-3) section of the VII fibres
 ├── rootno.gp         -- Route 2: local and global root numbers of the VII fibres, checks vs PARI
-└── valuations.py     -- Route 1: l-adic valuations of leg products; prime-power centres
+├── valuations.py     -- Route 1: l-adic valuations of leg products; prime-power centres
+└── lean/             -- Lean 4 + Mathlib formalization of the paper's elementary results
 ```
 
 ## Requirements
@@ -150,3 +151,28 @@ python valuations.py lemma 30000      # v_l(pq) = 2 min(x, 2a-x) against brute f
 python valuations.py theoremA 20000   # prime-power centres: no three-pair subsets
 python valuations.py patterns 3       # two primes: valuation patterns that survive
 ```
+
+### Lean formalization: `lean/`
+
+A Lake project pinned to Lean `v4.36.0` and Mathlib `v4.36.0`. The target is
+the open problem as stated in google-deepmind/formal-conjectures
+(`FormalConjectures/Wikipedia/MagicSquares.lean`), copied verbatim into
+`MagicSquares/Statement.lean` and proved equivalent to our own definitions.
+
+| File | Paper result | Lean name |
+|---|---|---|
+| `Statement.lean` | problem statement | `FormalConjecturesStatement`, `IsMagic`, `IsMagicSquareOfSquares`, `formalConjectures_iff` |
+| `Centre.lean` | `lem:centre` | `IsMagic.sum_eq_three_mul_centre`, `IsMagic.pairs` (and `_int` versions) |
+| `MagicSum.lean` | `prop:sum` | `three_mul_sq_ne_sq`, `magicSum_not_square` |
+
+Setup (elan from https://github.com/leanprover/elan) and build, from `lean/`:
+
+```sh
+lake exe cache get                 # prebuilt Mathlib; never compile Mathlib itself
+lake build Mathlib --no-build      # must say "All targets up-to-date" before building
+lake build
+```
+
+If `--no-build` reports Mathlib modules to build, the cache does not match:
+do not run `lake build` (compiling Mathlib takes hours on every core), fix the
+cache first. Building this project's own files takes about a minute.
