@@ -167,6 +167,7 @@ the open problem as stated in google-deepmind/formal-conjectures
 | `Toprow.lean` | `prop:toprow`, `rem:lucas` | `topGrid`, `toprow_iff`, `magicSubmodule`, `finrank_magicSubmodule` (dimension 3 over Q), `exists_iff_toprow`, `lucasGrid`, `lucas_iff`, `lucasGrid_injective`, `lucasGrid_pairs` |
 | `Triangles.lean` | `lem:ap`, `thm:main` | `InT` (membership in T(E)), `InT.squares`, `inT_of_squares`, `G`, `main`, `formalConjectures_iff_triangles` |
 | `Local.lean` | `lem:twelve`, `prop:local` (1), (3) | `InT.twelve_dvd`, `IsPrimitive`, `prime_factor_mod_four`, `entries_mod_24`, `roots_coprime_six`, `magicSum_mod_72` |
+| `Valuation.lean` | `lem:val` (Gaussian integers) | `gaussian_prime`, `not_dvd_star`, `exists_mul_star_eq`, `lem_val` |
 | `PrimePower.lean` | `lem:val` (elementary form), `thm:primepower`, `cor:twoprimes` | `primitive_rep_unique`, `InT.decomp`, `InT.eq_of_exactPow`, `no_three`, `not_InT_two_pow`, `no_magic_square_prime_power`, `primepower_no_three_sets`, `centre_two_primes`, `centre_ge_65` |
 | `CountRoots.lean` | (for `lem:count`) square roots of -1 mod n | `numRoots_mul` (CRT), `exists_sqrt_neg_one_prime_pow` (Hensel), `numRoots_prime_pow`, `numRoots_eq` (= 2^omega) |
 | `CountPrim.lean` | (for `lem:count`) primitive representations | `thue`, `numRoots_eq_two_mul` (roots are 2-to-1 with primitive reps, odd n > 2) |
